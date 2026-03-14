@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Greeting Section ─────────────────────────────────────── -->
+  <header class="greeting-section" role="banner">
+    <h1 id="greeting" aria-live="polite">Good Morning!</h1>
+    <p id="current-date" aria-label="Current date"></p>
+    <p id="current-time" aria-label="Current time" aria-live="polite"></p>
+  </header>
+
+  <main class="dashboard" role="main">
+
+    <!-- ── Focus Timer Section ──────────────────────────────────── -->
+    <section class="card" id="timer-card" aria-labelledby="timer-heading">
+      <h2 id="timer-heading">Focus Timer</h2>
+
+      <div id="timer-display" role="timer" aria-label="Focus timer" aria-live="polite">
+        25:00
+      </div>
+
+      <div class="timer-controls" role="group" aria-label="Timer controls">
+        <button id="btn-start" type="button">Start</button>
+        <button id="btn-stop"  type="button">Stop</button>
+        <button id="btn-reset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <!-- ── To-Do List Section ────────────────────────────────────── -->
+    <section class="card" id="todo-card" aria-labelledby="todo-heading">
+      <h2 id="todo-heading">To-Do List</h2>
+
+      <div class="todo-input-row" role="group" aria-label="Add new task">
+        <label for="todo-input" class="sr-only">New task</label>
+        <input
+          type="text"
+          id="todo-input"
+          placeholder="Add a new task..."
+          aria-label="New task"
+          autocomplete="off"
+        />
+        <button id="btn-add-todo" type="button" aria-label="Add task">Add</button>
+      </div>
+
+      <!-- Tasks are rendered here by JS.
+           Each item will contain:
+             - checkbox  (mark as done)
+             - task text
+             - Edit button
+             - Delete button
+      -->
+      <ul id="todo-list" aria-label="Task list" aria-live="polite"></ul>
+    </section>
+
+    <!-- ── Quick Links Section ──────────────────────────────────── -->
+    <section class="card" id="links-card" aria-labelledby="links-heading">
+      <h2 id="links-heading">Quick Links</h2>
+
+      <div class="link-input-row" role="group" aria-label="Add new link">
+        <label for="link-name" class="sr-only">Link label</label>
+        <input
+          type="text"
+          id="link-name"
+          placeholder="Label"
+          aria-label="Link label"
+          autocomplete="off"
+        />
+
+        <label for="link-url" class="sr-only">Link URL</label>
+        <input
+          type="url"
+          id="link-url"
+          placeholder="https://..."
+          aria-label="Link URL"
+          autocomplete="off"
+        />
+
+        <button id="btn-add-link" type="button" aria-label="Add link">Add</button>
+      </div>
+
+      <!-- Links are rendered here by JS.
+           Each item is an <a> that opens in a new tab + a Remove button.
+      -->
+      <ul id="links-list" aria-label="Quick links" aria-live="polite"></ul>
+    </section>
+
+  </main>
+
+  <!-- ── Edit Task Modal ──────────────────────────────────────── -->
+  <div
+    id="edit-modal"
+    class="modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-heading"
+  >
+    <div class="modal-box">
+      <h3 id="modal-heading">Edit Task</h3>
+
+      <label for="edit-input" class="sr-only">Edit task text</label>
+      <input type="text" id="edit-input" aria-label="Edit task text" />
+
+      <div class="modal-actions">
+        <button id="btn-save-edit"   type="button">Save</button>
+        <button id="btn-cancel-edit" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
